@@ -37,7 +37,25 @@ export const PlayerRank = {
 
 export type PlayerRank = (typeof PlayerRank)[keyof typeof PlayerRank];
 
+export const TeamMemberRole = {
+  CAPTAIN: 'CAPTAIN',
+  VICE_CAPTAIN: 'VICE_CAPTAIN',
+  MEMBER: 'MEMBER',
+} as const;
+
+export type TeamMemberRole = (typeof TeamMemberRole)[keyof typeof TeamMemberRole];
+
+export const ApplicationStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
+
 export const gameTitleOptions = Object.values(GameTitle);
 export const tournamentFormatOptions = Object.values(TournamentFormat);
 export const tournamentStatusOptions = Object.values(TournamentStatus);
 export const playerRankOptions = Object.values(PlayerRank);
+export const teamMemberRoleOptions = Object.values(TeamMemberRole);
+export const applicationStatusOptions = Object.values(ApplicationStatus);

@@ -1,7 +1,7 @@
-import { GameTitle, PlayerRank, TournamentFormat, TournamentStatus } from '../constants/enums';
+import { ApplicationStatus, GameTitle, PlayerRank, TournamentFormat, TournamentStatus } from '../constants/enums';
 import type { Match } from '../types/match';
 import type { Player } from '../types/player';
-import type { Team } from '../types/team';
+import type { Team, TeamApplication } from '../types/team';
 import type { Tournament } from '../types/tournament';
 
 export const mockPlayers: Player[] = [
@@ -18,16 +18,21 @@ export const mockPlayers: Player[] = [
 ];
 
 export const mockTeams: Team[] = [
-  { id: 'team-01', name: 'North Byte', logo: 'NB', game: GameTitle.CSGO, members: ['p-01', 'p-07'], captainId: 'p-01', rank: 1, wins: 42, losses: 8, bio: '纪律性极强的爆破图战队。', createdAt: '2026-01-08T10:00:00.000Z' },
-  { id: 'team-02', name: 'Redline Protocol', logo: 'RP', game: GameTitle.VALORANT, members: ['p-02', 'p-09'], captainId: 'p-02', rank: 2, wins: 37, losses: 11, bio: '快节奏进攻和大胆转点。', createdAt: '2026-01-11T10:00:00.000Z' },
-  { id: 'team-03', name: 'Baron Static', logo: 'BS', game: GameTitle.LOL, members: ['p-03', 'p-06'], captainId: 'p-03', rank: 3, wins: 35, losses: 13, bio: '围绕资源团设计节奏。', createdAt: '2026-01-15T10:00:00.000Z' },
-  { id: 'team-04', name: 'Aegis Rail', logo: 'AR', game: GameTitle.DOTA2, members: ['p-04', 'p-08'], captainId: 'p-04', rank: 4, wins: 32, losses: 16, bio: '后期团战执行力稳定。', createdAt: '2026-02-02T10:00:00.000Z' },
-  { id: 'team-05', name: 'Quiet Circle', logo: 'QC', game: GameTitle.PUBG, members: ['p-05', 'p-10'], captainId: 'p-05', rank: 5, wins: 28, losses: 17, bio: '擅长低风险转移和卡边。', createdAt: '2026-02-12T10:00:00.000Z' },
-  { id: 'team-06', name: 'Midwave', logo: 'MW', game: GameTitle.LOL, members: ['p-06'], captainId: 'p-06', rank: 6, wins: 24, losses: 20, bio: '新晋战队，重视训练赛数据。', createdAt: '2026-02-18T10:00:00.000Z' },
-  { id: 'team-07', name: 'Utility Lab', logo: 'UL', game: GameTitle.CSGO, members: ['p-07'], captainId: 'p-07', rank: 7, wins: 22, losses: 21, bio: '道具体系研究型队伍。', createdAt: '2026-03-01T10:00:00.000Z' },
-  { id: 'team-08', name: 'Dire Current', logo: 'DC', game: GameTitle.DOTA2, members: ['p-08'], captainId: 'p-08', rank: 8, wins: 19, losses: 24, bio: '英雄池深，BP 灵活。', createdAt: '2026-03-05T10:00:00.000Z' },
-  { id: 'team-09', name: 'Spike Harbor', logo: 'SH', game: GameTitle.VALORANT, members: ['p-09'], captainId: 'p-09', rank: 9, wins: 16, losses: 25, bio: '偏防守反击的学院队。', createdAt: '2026-03-12T10:00:00.000Z' },
-  { id: 'team-10', name: 'Blue Zone Echo', logo: 'BE', game: GameTitle.PUBG, members: ['p-10'], captainId: 'p-10', rank: 10, wins: 13, losses: 28, bio: '开放招募，主攻周末杯。', createdAt: '2026-03-20T10:00:00.000Z' },
+  { id: 'team-01', name: 'North Byte', logo: 'NB', game: GameTitle.CSGO, members: ['p-01', 'p-07'], captainId: 'p-01', viceCaptainIds: ['p-07'], rank: 1, wins: 42, losses: 8, bio: '纪律性极强的爆破图战队。', createdAt: '2026-01-08T10:00:00.000Z' },
+  { id: 'team-02', name: 'Redline Protocol', logo: 'RP', game: GameTitle.VALORANT, members: ['p-02', 'p-09'], captainId: 'p-02', viceCaptainIds: [], rank: 2, wins: 37, losses: 11, bio: '快节奏进攻和大胆转点。', createdAt: '2026-01-11T10:00:00.000Z' },
+  { id: 'team-03', name: 'Baron Static', logo: 'BS', game: GameTitle.LOL, members: ['p-03', 'p-06'], captainId: 'p-03', viceCaptainIds: ['p-06'], rank: 3, wins: 35, losses: 13, bio: '围绕资源团设计节奏。', createdAt: '2026-01-15T10:00:00.000Z' },
+  { id: 'team-04', name: 'Aegis Rail', logo: 'AR', game: GameTitle.DOTA2, members: ['p-04', 'p-08'], captainId: 'p-04', viceCaptainIds: [], rank: 4, wins: 32, losses: 16, bio: '后期团战执行力稳定。', createdAt: '2026-02-02T10:00:00.000Z' },
+  { id: 'team-05', name: 'Quiet Circle', logo: 'QC', game: GameTitle.PUBG, members: ['p-05', 'p-10'], captainId: 'p-05', viceCaptainIds: [], rank: 5, wins: 28, losses: 17, bio: '擅长低风险转移和卡边。', createdAt: '2026-02-12T10:00:00.000Z' },
+  { id: 'team-06', name: 'Midwave', logo: 'MW', game: GameTitle.LOL, members: ['p-06'], captainId: 'p-06', viceCaptainIds: [], rank: 6, wins: 24, losses: 20, bio: '新晋战队，重视训练赛数据。', createdAt: '2026-02-18T10:00:00.000Z' },
+  { id: 'team-07', name: 'Utility Lab', logo: 'UL', game: GameTitle.CSGO, members: ['p-07'], captainId: 'p-07', viceCaptainIds: [], rank: 7, wins: 22, losses: 21, bio: '道具体系研究型队伍。', createdAt: '2026-03-01T10:00:00.000Z' },
+  { id: 'team-08', name: 'Dire Current', logo: 'DC', game: GameTitle.DOTA2, members: ['p-08'], captainId: 'p-08', viceCaptainIds: [], rank: 8, wins: 19, losses: 24, bio: '英雄池深，BP 灵活。', createdAt: '2026-03-05T10:00:00.000Z' },
+  { id: 'team-09', name: 'Spike Harbor', logo: 'SH', game: GameTitle.VALORANT, members: ['p-09'], captainId: 'p-09', viceCaptainIds: [], rank: 9, wins: 16, losses: 25, bio: '偏防守反击的学院队。', createdAt: '2026-03-12T10:00:00.000Z' },
+  { id: 'team-10', name: 'Blue Zone Echo', logo: 'BE', game: GameTitle.PUBG, members: ['p-10'], captainId: 'p-10', viceCaptainIds: [], rank: 10, wins: 13, losses: 28, bio: '开放招募，主攻周末杯。', createdAt: '2026-03-20T10:00:00.000Z' },
+];
+
+export const mockTeamApplications: TeamApplication[] = [
+  { id: 'app-01', teamId: 'team-02', playerId: 'p-07', status: ApplicationStatus.PENDING, createdAt: '2026-06-20T10:00:00.000Z' },
+  { id: 'app-02', teamId: 'team-04', playerId: 'p-01', status: ApplicationStatus.PENDING, createdAt: '2026-06-21T09:30:00.000Z' },
 ];
 
 export const mockTournaments: Tournament[] = [
